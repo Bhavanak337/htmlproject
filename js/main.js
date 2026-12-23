@@ -1,55 +1,53 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-const bookingForm = document.querySelector("#booking-form");
+const reservationForm = document.querySelector("#reservation-form");
 const formStatus = document.querySelector("#form-status");
-const pickupDate = document.querySelector("#pickup-date");
-
+const reservationDate = document.querySelector("#reservation-date");
+const currentYear = document.querySelector("#current-year");
+ 
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+ 
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     primaryNav.classList.toggle("is-open", !isOpen);
   });
-
-  primaryNav.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
+ 
+  primaryNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
       menuToggle.setAttribute("aria-expanded", "false");
       primaryNav.classList.remove("is-open");
-    }
+    });
   });
 }
-
-if (pickupDate) {
+ 
+if (reservationDate) {
   const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000)
-    .toISOString()
-    .slice(0, 10);
-  pickupDate.min = localToday;
+  reservationDate.min = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
 }
-
-if (bookingForm && formStatus) {
-  bookingForm.addEventListener("submit", (event) => {
+ 
+if (reservationForm && formStatus) {
+  reservationForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    formStatus.classList.remove("error");
-
-    if (!bookingForm.reportValidity()) {
-      formStatus.textContent = "Please complete the required fields with valid details.";
+    formStatus.className = "";
+ 
+    if (!reservationForm.reportValidity()) {
+      formStatus.textContent = "Please complete all required fields.";
       formStatus.classList.add("error");
       return;
     }
-
-    const formData = new FormData(bookingForm);
-    const firstName = String(formData.get("name")).trim().split(/\s+/)[0];
-    formStatus.textContent = `Thanks, ${firstName}. This demo request is ready, but it has not been sent.`;
-    bookingForm.reset();
-    if (pickupDate) {
-      const today = new Date();
-      pickupDate.min = new Date(today.getTime() - today.getTimezoneOffset() * 60_000)
-        .toISOString()
-        .slice(0, 10);
-    }
+ 
+    const formData = new FormData(reservationForm);
+    const name = String(formData.get("name")).trim();
+ 
+    formStatus.textContent = `Thanks, ${name}. Your reservation request is ready.`;
+    formStatus.classList.add("success");
+    reservationForm.reset();
   });
 }
-
-const currentYear = document.querySelector("#current-year");
-if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+ 
+if (currentYear) {
+  currentYear.textContent = String(new Date().getFullYear());
+}
