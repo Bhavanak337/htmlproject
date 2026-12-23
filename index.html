@@ -1,100 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Book reliable city rides and airport transfers with TransportGo." />
-    <title>TransportGo | Simple, reliable rides</title>
-    <link rel="stylesheet" href="css/styles.css" />
-    <script src="js/main.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="TransportGo home">Transport<span>Go</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="sr-only">Toggle navigation</span>
-        <span aria-hidden="true">☰</span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" href="#book">Book a ride</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section id="home" class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">YOUR CITY, YOUR WAY</p>
-          <h1>Every journey starts with a better ride.</h1>
-          <p class="hero-description">Reliable city rides and airport transfers, booked in just a few simple steps.</p>
-          <a class="button button-primary" href="#book">Plan your ride <span aria-hidden="true">→</span></a>
-          <div class="trust-note"><span class="trust-dot" aria-hidden="true"></span> Safe, simple, and ready when you are</div>
-        </div>
-        <div class="hero-card" aria-label="Ride service highlights">
-          <div class="route-line"><span class="route-point"></span><span class="route-dash"></span><span class="route-point route-point-end"></span></div>
-          <p class="card-label">YOUR NEXT TRIP</p>
-          <h2>City rides made easy</h2>
-          <p>From your front door to wherever life takes you.</p>
-          <div class="ride-details"><span>Reliable pickup</span><strong>On your schedule</strong></div>
-        </div>
-      </section>
-
-      <section id="services" class="section services-section">
-        <div class="section-heading">
-          <p class="eyebrow">WHAT WE DO</p>
-          <h2>One ride for every kind of day</h2>
-          <p>Thoughtful transportation for the trips that matter.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon" aria-hidden="true">↗</div><h3>City rides</h3><p>Get across town comfortably, whether it is a quick errand or an evening out.</p><a href="#book">Explore city rides <span aria-hidden="true">→</span></a></article>
-          <article class="service-card"><div class="service-icon" aria-hidden="true">✈</div><h3>Airport transfers</h3><p>Start and finish your trip with a dependable ride to or from the airport.</p><a href="#book">Plan an airport trip <span aria-hidden="true">→</span></a></article>
-          <article class="service-card"><div class="service-icon" aria-hidden="true">◷</div><h3>Scheduled trips</h3><p>Arrange your pickup ahead of time and keep your day moving smoothly.</p><a href="#book">Schedule a ride <span aria-hidden="true">→</span></a></article>
-        </div>
-      </section>
-
-      <section id="how-it-works" class="steps-section">
-        <div class="section-heading">
-          <p class="eyebrow">THREE SIMPLE STEPS</p>
-          <h2>Getting there is the easy part</h2>
-        </div>
-        <ol class="steps-grid">
-          <li><span class="step-number">01</span><h3>Tell us your plans</h3><p>Choose the ride that fits your day and share a few trip details.</p></li>
-          <li><span class="step-number">02</span><h3>We confirm the details</h3><p>Review your request and make sure everything is set for pickup.</p></li>
-          <li><span class="step-number">03</span><h3>Enjoy the journey</h3><p>Meet your ride and get where you need to go with less hassle.</p></li>
-        </ol>
-      </section>
-
-      <section id="about" class="about-section">
-        <div><p class="eyebrow">A BETTER WAY TO MOVE</p><h2>Good journeys are built on peace of mind.</h2></div>
-        <p>TransportGo makes everyday transportation more straightforward. We focus on dependable service, clear communication, and a comfortable experience from booking to arrival.</p>
-      </section>
-
-      <section id="book" class="booking-section">
-        <div class="booking-intro"><p class="eyebrow">LET'S GET YOU THERE</p><h2>Request a ride</h2><p>Share your trip details and our team will follow up to confirm your request.</p><div class="booking-note"><strong>Need help?</strong><span>Our ride team is here to make planning easier.</span></div></div>
-        <form id="booking-form" class="booking-form" novalidate>
-          <div class="form-row">
-            <label for="name">Your name <span aria-hidden="true">*</span><input id="name" name="name" autocomplete="name" required minlength="2" /></label>
-            <label for="email">Email address <span aria-hidden="true">*</span><input id="email" name="email" type="email" autocomplete="email" required /></label>
-          </div>
-          <div class="form-row">
-            <label for="ride-type">Ride type <span aria-hidden="true">*</span><select id="ride-type" name="rideType" required><option value="">Choose a ride</option><option value="city">City ride</option><option value="airport">Airport transfer</option><option value="scheduled">Scheduled trip</option></select></label>
-            <label for="pickup-date">Pickup date <span aria-hidden="true">*</span><input id="pickup-date" name="pickupDate" type="date" required /></label>
-          </div>
-          <label for="message">Trip notes <span class="optional">Optional</span><textarea id="message" name="message" rows="3" placeholder="Pickup area or anything else we should know"></textarea></label>
-          <button class="button button-primary" type="submit">Send ride request <span aria-hidden="true">→</span></button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-disclaimer">Demo form only. No ride request is sent to a service.</p>
-        </form>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <a class="brand brand-footer" href="#home">Transport<span>Go</span></a>
-      <p>Move through your day with confidence.</p>
-      <p class="copyright">© <span id="current-year">2026</span> TransportGo. All rights reserved.</p>
-    </footer>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Aurelia</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Café Aurelia</a>
+ 
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span aria-hidden="true">☰</span>
+    </button>
+ 
+    <nav id="primary-nav" class="primary-nav">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </header>
+ 
+  <main>
+    <section id="home" class="hero">
+      <p class="eyebrow">Freshly made, happily shared</p>
+      <h1>Good food.<br />Good mornings.</h1>
+      <p>Seasonal dishes, handcrafted coffee, and a warm table waiting for you.</p>
+      <a class="button" href="#reserve">Reserve a table</a>
+    </section>
+ 
+    <section id="menu" class="section">
+      <h2>Popular picks</h2>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <h3>Garden breakfast</h3>
+          <p>Eggs, greens, sourdough, and house herb butter.</p>
+          <strong>$14</strong>
+        </article>
+        <article class="menu-card">
+          <h3>Honey oat waffles</h3>
+          <p>Cinnamon oats, fresh berries, and local honey.</p>
+          <strong>$12</strong>
+        </article>
+        <article class="menu-card">
+          <h3>Roasted tomato toast</h3>
+          <p>Slow tomatoes, whipped ricotta, and basil.</p>
+          <strong>$11</strong>
+        </article>
+      </div>
+    </section>
+ 
+    <section id="story" class="section story-section">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>A neighborhood table</h2>
+      </div>
+      <p>We opened Café Aurelia to bring simple ingredients, thoughtful cooking, and friendly hospitality together.</p>
+    </section>
+ 
+    <section id="reserve" class="section reservation-section">
+      <h2>Reserve a table</h2>
+      <form id="reservation-form" class="reservation-form">
+        <label>
+          Name
+          <input name="name" minlength="2" required />
+        </label>
+ 
+        <label>
+          Email
+          <input name="email" type="email" required />
+        </label>
+ 
+        <label>
+          Date
+          <input id="reservation-date" name="date" type="date" required />
+        </label>
+ 
+        <label>
+          Guests
+          <select name="guests" required>
+            <option value="">Choose guests</option>
+            <option value="2">2 guests</option>
+            <option value="4">4 guests</option>
+            <option value="6">6 guests</option>
+          </select>
+        </label>
+ 
+        <button type="submit" class="button">Request reservation</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+ 
+  <footer>
+    <p>© <span id="current-year">2026</span> Café Aurelia</p>
+  </footer>
+</body>
 </html>
